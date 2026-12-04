@@ -65,5 +65,4 @@ export async function getPublicEstablishments(citycode) {
   }
 }
 
-
 //https://service-public.gouv.fr(adresse, "Saint-Etienne").
