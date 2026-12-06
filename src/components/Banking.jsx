@@ -220,10 +220,7 @@ export default function BankingTaxView({ userConfig, documents, onInspectDoc, sh
         <div className="editorial-card bg-white dark:bg-[#1F1A18] rounded-2xl border border-[#E6DFD5] dark:border-[#362E2B] p-6 sm:p-7 flex flex-col justify-between space-y-6">
           <div className="flex items-start justify-between">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8C7E7A]">
-                Cadastre IGN & Géocodage (Axios)
-              </span>
-              <h2 className="text-lg font-semibold mt-0.5">Patrimoine Immobilier & Taxe Foncière</h2>
+              <h2 className="text-lg font-semibold">Patrimoine Immobilier & Taxe Foncière</h2>
             </div>
             <div className="w-8 h-8 rounded-lg border border-[#E6DFD5] dark:border-[#362E2B] flex items-center justify-center text-[#5E2C27]">
               <MapPin size={16} />
@@ -269,14 +266,8 @@ export default function BankingTaxView({ userConfig, documents, onInspectDoc, sh
       <div className="editorial-card bg-white dark:bg-[#1F1A18] rounded-2xl border border-[#E6DFD5] dark:border-[#362E2B] overflow-hidden">
         <div className="p-6 sm:px-7 border-b border-[#E6DFD5] dark:border-[#362E2B] flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8C7E7A]">
-              Flux Open Banking DSP2 • {userConfig.name}
-            </span>
-            <h2 className="text-lg font-semibold mt-0.5">Opérations fiscales & charges détectées</h2>
+            <h2 className="text-lg font-semibold">Opérations fiscales & charges détectées</h2>
           </div>
-          <span className="px-3 py-1 rounded-full bg-[#FAF6F0] dark:bg-[#282220] border border-[#E6DFD5] dark:border-[#362E2B] text-[11px] font-medium text-[#5E6B47]">
-            Connecté (Sandbox Mock FR)
-          </span>
         </div>
 
         <div className="overflow-x-auto">
