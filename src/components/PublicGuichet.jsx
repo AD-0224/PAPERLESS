@@ -52,10 +52,7 @@ export default function PublicDirectoryView({ showToast }) {
   return (
     <div className="space-y-6">
       <div className="border-b border-[#E6DFD5] dark:border-[#362E2B] pb-6">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8C7E7A]">
-          Annuaire officiel de proximité (Axios)
-        </span>
-        <h1 className="text-[28px] sm:text-[32px] font-semibold tracking-tight mt-1">
+        <h1 className="text-[28px] sm:text-[32px] font-semibold tracking-tight">
           Mairies & Centres des Finances Publiques
         </h1>
       </div>

@@ -75,7 +75,7 @@ export function AddDocumentModal({ isOpen, onClose, onSave }) {
       favorite: false,
       fileName,
       fileDataUrl,
-      summary: `Justificatif archivé localement dans IndexedDB — Émetteur certifié : ${issuer.trim()}.`,
+      summary: `Justificatif archivé dans le coffre-fort — Émetteur certifié : ${issuer.trim()}.`,
     });
 
     // Réinitialisation du formulaire
@@ -93,10 +93,7 @@ export function AddDocumentModal({ isOpen, onClose, onSave }) {
       <div className="bg-[#FAF6F0] dark:bg-[#1F1A18] w-full max-w-lg rounded-3xl border border-[#E6DFD5] dark:border-[#362E2B] shadow-2xl p-6 sm:p-8 space-y-5">
         <div className="flex items-center justify-between border-b border-[#E6DFD5] dark:border-[#362E2B] pb-4">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8C7E7A]">
-              Coffre-fort IndexedDB
-            </span>
-            <h3 className="text-xl font-semibold mt-0.5">Archiver une pièce justificative</h3>
+            <h3 className="text-xl font-semibold">Archiver une pièce justificative</h3>
           </div>
           <button type="button" onClick={onClose} className="p-2 rounded-full hover:bg-[#EAE2D6]/60">
             <X size={18} />
@@ -142,7 +139,7 @@ export function AddDocumentModal({ isOpen, onClose, onSave }) {
 
           <div className="relative">
             <label className="flex items-center justify-between text-xs font-semibold mb-1">
-              <span>Organisme émetteur * (API Entreprises État)</span>
+              <span>Organisme émetteur *</span>
               {loadingSiret && <span className="text-[11px] text-[#7A352E]">Vérification SIRET…</span>}
             </label>
             <input
@@ -271,7 +268,7 @@ export function DocumentInspectorModal({ doc, initialMode = 'watermark', userNam
     ctx.strokeRect(40, 250, 240, 68);
     ctx.fillStyle = '#5E6B47';
     ctx.font = 'bold 11px Inter, sans-serif';
-    ctx.fillText('ARCHIVÉ LOCALEMENT (INDEXEDDB)', 54, 276);
+    ctx.fillText('ARCHIVÉ LOCALEMENT', 54, 276);
     ctx.font = '11px Inter, sans-serif';
     ctx.fillText(`DATE : ${new Date().toLocaleDateString('fr-FR')}`, 54, 298);
 

@@ -977,10 +977,7 @@ export default function PaperlessApp() {
             <div className="stagger-panel space-y-6">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6DFD5]/80 dark:border-[#362E2B] pb-6">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8C7E7A]">
-                    Stockage local IndexedDB
-                  </span>
-                  <h1 className="text-[28px] sm:text-[32px] font-semibold tracking-tight mt-1">
+                  <h1 className="text-[28px] sm:text-[32px] font-semibold tracking-tight">
                     Coffre-fort Numérique <span className="font-mono text-xl text-[#6B5E5A]">({filteredDocuments.length})</span>
                   </h1>
                 </div>
@@ -1178,10 +1175,7 @@ export default function PaperlessApp() {
           {activeTab === 'calendar' && (
             <div className="stagger-panel space-y-6">
               <div className="border-b border-[#E6DFD5]/80 dark:border-[#362E2B] pb-6">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8C7E7A]">
-                  Export iCalendar (.ics)
-                </span>
-                <h1 className="text-[28px] sm:text-[32px] font-semibold tracking-tight mt-1">
+                <h1 className="text-[28px] sm:text-[32px] font-semibold tracking-tight">
                   Échéancier Administratif
                 </h1>
               </div>
