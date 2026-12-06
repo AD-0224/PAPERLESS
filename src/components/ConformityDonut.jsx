@@ -24,11 +24,11 @@ export default function ConformityDonut({ validCount, soonCount, expiredCount, t
     expiredLen = (expiredCount / totalCount) * circumference;
   }
 
-  // Score de sérénité au centre (valide = 100%, bientôt expiré = 50%, expiré = 0%)
+  // Score de sérénité 
   const serenityScore =
     totalCount > 0 ? Math.round(((validCount * 1 + soonCount * 0.5) / totalCount) * 100) : 100;
 
-  // Animation GSAP : dessine chaque ruban de 0 jusqu'à sa longueur finale
+  // Animation GSAP
   useEffect(() => {
     const arcs = [
       { el: validRef.current, len: validLen },

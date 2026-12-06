@@ -78,7 +78,7 @@ export default function PaperlessApp() {
     }
   });
 
-  // 3. Thème & Accessibilité
+  // 3. Thème Accessibilité
   const [darkMode, setDarkMode] = useState(() =>
     typeof window !== 'undefined' ? localStorage.getItem('paperless_dark') === 'true' : false
   );
@@ -96,7 +96,7 @@ export default function PaperlessApp() {
   const [showA11yMenu, setShowA11yMenu] = useState(false);
   const [alertThresholdDays, setAlertThresholdDays] = useState(30);
 
-  // 4. Navigation & Modales
+  // 4. Navigation
   const [activeTab, setActiveTab] = useState('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('Toutes');
@@ -254,7 +254,7 @@ export default function PaperlessApp() {
     };
   }, [ttsEnabled]);
 
-  // Animation douce à chaque changement d'onglet
+  // Animation
   useEffect(() => {
     if (!isAuthenticated || !mainViewRef.current) return;
     const ctx = gsap.context(() => {
@@ -286,7 +286,6 @@ export default function PaperlessApp() {
     }
   };
 
-  // Calcul des statistiques de conformité
   const stats = useMemo(() => {
     let valid = 0;
     let soon = 0;
@@ -315,7 +314,7 @@ export default function PaperlessApp() {
     return { total, valid, soon, expired, validPct, soonPct, expiredPct, priorityList };
   }, [documents, alertThresholdDays]);
 
-  // Filtrage recherche + catégorie
+  // chercher tri
   const filteredDocuments = useMemo(() => {
     return documents.filter((doc) => {
       const catOk = categoryFilter === 'Toutes' || doc.category === categoryFilter;
@@ -330,7 +329,7 @@ export default function PaperlessApp() {
     });
   }, [documents, categoryFilter, searchQuery]);
 
-  // Actions CRUD IndexedDB
+  // CRUD 
   const handleAddDocument = async (newDoc) => {
     await dbService.put(newDoc);
     setDocuments((prev) => [newDoc, ...prev]);
@@ -403,7 +402,7 @@ export default function PaperlessApp() {
 
   return (
     <div className="min-h-screen flex bg-[#F4EDE1] dark:bg-[#130E0D] text-[#231A18] dark:text-[#FAF6F0] relative transition-colors duration-300">
-      {/* FOND ÉDITORIAL STATIQUE (PAPIER LIN / EXPRESSO, TERRACOTTA, BORDEAUX & VERT OLIVE) */}
+      {/* FOND */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
         <div
           className="absolute -top-24 -right-24 w-[760px] h-[600px] rounded-full blur-[85px] transition-colors duration-500"
@@ -441,7 +440,7 @@ export default function PaperlessApp() {
         />
       )}
 
-      {/* BARRE LATÉRALE RÉTRACTABLE (VERRE DÉPOLI PAPIER LIN EN CLAIR / EXPRESSO EN SOMBRE) */}
+      {/* Side bar*/}
       <aside
         className={`bg-[#FAF6F0]/75 dark:bg-[#161211]/85 backdrop-blur-xl border-r border-[#E6DFD5]/80 dark:border-[#362E2B] text-[#231A18] dark:text-[#FAF6F0] flex flex-col justify-between py-4 shrink-0 sticky top-0 h-screen z-30 transition-all duration-300 ${
           sidebarExpanded ? 'w-56 px-3.5' : 'w-16 sm:w-[68px] items-center'
@@ -540,9 +539,9 @@ export default function PaperlessApp() {
         </div>
       </aside>
 
-      {/* ZONE PRINCIPALE */}
+      {/*main */}
       <div className="flex-1 flex flex-col min-w-0 relative z-10">
-        {/* BARRE SUPÉRIEURE */}
+        {/* search bar */}
         <header className="sticky top-0 z-20 bg-[#FAF6F0]/70 dark:bg-[#161211]/70 backdrop-blur-xl border-b border-[#E6DFD5]/70 dark:border-[#362E2B] px-5 sm:px-9 py-3 grid grid-cols-1 md:grid-cols-[1fr_minmax(320px,480px)_1fr] items-center gap-3">
           <div className="hidden md:block" />
 
@@ -658,7 +657,7 @@ export default function PaperlessApp() {
               )}
             </div>
 
-            {/* Thème Clair / Sombre */}
+            {/* Toggle */}
             <button
               type="button"
               onClick={() => setDarkMode(!darkMode)}
@@ -691,9 +690,9 @@ export default function PaperlessApp() {
           </div>
         )}
 
-        {/* CONTENU DES 7 VUES */}
+        {/* Elements*/}
         <main ref={mainViewRef} className="flex-1 max-w-[1140px] w-full mx-auto px-5 sm:px-9 py-7 sm:py-9">
-          {/* VUE 1 : DASHBOARD */}
+          {/*DASHBOARD */}
           {activeTab === 'dashboard' && (
             <div className="space-y-9">
               <div className="stagger-panel flex flex-col lg:flex-row lg:items-start justify-between gap-8 border-b border-[#E6DFD5]/80 dark:border-[#362E2B] pb-8">
@@ -961,7 +960,7 @@ export default function PaperlessApp() {
             </div>
           )}
 
-          {/* VUE 2 : BANQUE & FISCALITÉ */}
+          {/*BANQUE & FISCALITÉ */}
           {activeTab === 'banking' && (
             <div className="stagger-panel">
               <BankingTaxView
@@ -973,7 +972,7 @@ export default function PaperlessApp() {
             </div>
           )}
 
-          {/* VUE 3 : COFFRE-FORT NUMÉRIQUE */}
+          {/*COFFRE-FORT NUMÉRIQUE */}
           {activeTab === 'vault' && (
             <div className="stagger-panel space-y-6">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6DFD5]/80 dark:border-[#362E2B] pb-6">
@@ -1084,7 +1083,7 @@ export default function PaperlessApp() {
             </div>
           )}
 
-          {/* VUE 4 : DÉMARCHES GUIDÉES PAR PROFIL */}
+          {/*DÉMARCHES GUIDÉES PAR PROFIL */}
           {activeTab === 'procedures' && (
             <div className="stagger-panel space-y-6">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6DFD5]/80 dark:border-[#362E2B] pb-6">
@@ -1168,14 +1167,14 @@ export default function PaperlessApp() {
             </div>
           )}
 
-          {/* VUE 5 : GUICHETS PUBLICS */}
+          {/*Guichets */}
           {activeTab === 'directory' && (
             <div className="stagger-panel">
               <PublicDirectoryView showToast={showToast} />
             </div>
           )}
 
-          {/* VUE 6 : ÉCHÉANCIER .ICS */}
+          {/*ÉCHÉANCIER .ICS */}
           {activeTab === 'calendar' && (
             <div className="stagger-panel space-y-6">
               <div className="border-b border-[#E6DFD5]/80 dark:border-[#362E2B] pb-6">
@@ -1227,7 +1226,7 @@ export default function PaperlessApp() {
             </div>
           )}
 
-          {/* VUE 7 : PARAMÈTRES & SAUVEGARDE */}
+          {/*PARAMÈTRES & SAUVEGARDE */}
           {activeTab === 'settings' && (
             <div className="stagger-panel space-y-6 max-w-3xl">
               <div className="border-b border-[#E6DFD5]/80 dark:border-[#362E2B] pb-6">

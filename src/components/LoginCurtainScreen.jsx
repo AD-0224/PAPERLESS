@@ -102,7 +102,7 @@ export default function LoginCurtainScreen({ userConfig, onAuthenticated, onUpda
       ref={screenRef}
       className="fixed inset-0 z-50 w-screen h-screen overflow-hidden bg-[#130E0D] flex items-center justify-center px-5"
     >
-      {/* FOND STATIQUE ÉDITORIAL (BORDEAUX PROFOND, CUIVRE BRÛLÉ & VERT OLIVE) */}
+      {/* FOND (BORDEAUX PROFOND, CUIVRE BRÛLÉ & VERT OLIVE) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
           className="absolute -top-24 -left-20 w-[780px] h-[640px] rounded-full blur-[95px]"
@@ -135,7 +135,7 @@ export default function LoginCurtainScreen({ userConfig, onAuthenticated, onUpda
         />
       </div>
 
-      {/* CARTE MODERNE EN VERRE FUMÉ (10% OPACITÉ) */}
+      {/* card*/}
       <div
         ref={cardRef}
         className="relative z-10 w-full max-w-[560px] bg-[#130E0D]/10 backdrop-blur-2xl text-[#FAF6F0] rounded-[28px] p-8 sm:p-10 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.16)] border border-white/[0.12] space-y-7"
@@ -189,7 +189,7 @@ export default function LoginCurtainScreen({ userConfig, onAuthenticated, onUpda
           </div>
         </div>
 
-        {/* Formulaire épuré */}
+        {/* Formulaire */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {authMode === 'register' && (
             <div className="space-y-1.5">

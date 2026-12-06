@@ -9,9 +9,6 @@ import {
 import { searchOfficialCompanies } from '../services/apiClient.js';
 import { formatDateFR, downloadICSFile } from '../utils/storageUtils.js';
 
-/* ============================================================================
-   1. MODALE D'AJOUT DE DOCUMENT + AUTO-COMPLÉTION SIRET (AXIOS)
-   ============================================================================ */
 export function AddDocumentModal({ isOpen, onClose, onSave }) {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Identité');
@@ -220,9 +217,7 @@ export function AddDocumentModal({ isOpen, onClose, onSave }) {
   );
 }
 
-/* ============================================================================
-   2. MODALE FILIGRANE SÉCURISÉ (CANVAS) & MODE GUICHET PLEIN ÉCRAN
-   ============================================================================ */
+//canva
 export function DocumentInspectorModal({ doc, initialMode = 'watermark', userName, deafMode, onClose }) {
   const [mode, setMode] = useState(initialMode);
   const [purpose, setPurpose] = useState('Dossier Administratif — Copie Certifiée');

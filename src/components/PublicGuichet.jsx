@@ -15,7 +15,7 @@ export default function PublicDirectoryView({ showToast }) {
     setErrorMsg('');
 
     try {
-      // Étape 1 : Récupérer le code INSEE (citycode) via ton apiClient.js
+      // Récupérer le code INSEE (citycode) via apiClient.js
       const feature = await searchAddressBAN(q);
 
       if (!feature?.properties?.citycode) {
@@ -27,7 +27,7 @@ export default function PublicDirectoryView({ showToast }) {
       const citycode = feature.properties.citycode;
       const cityName = feature.properties.city || feature.properties.name || q;
 
-      // Étape 2 : Charger les guichets publics via ton apiClient.js
+      // Charger les guichets publics via apiClient.js
       const list = await getPublicEstablishments(citycode);
 
       if (list.length > 0) {

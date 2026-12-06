@@ -4,7 +4,7 @@ De nos jours, tous nos papiers sont éparpillés dans les fonds de tiroirs, en p
 
 La solution est de centraliser le tout et de passer d'un stockage passif à un stockage actif, en gardant le contrôle sur ses démarches. L'application est tout public : que vous soyez étudiant(e), actif(ve), retraité(e) ou du secteur privé, elle s'adapte à vos besoins et à vos profils.
 
-Ce projet est exclusivement frontend (périmètre réaliste calibré pour 5 jours sans serveur backend ni base de données distante), avec les fonctionnalités suivantes :
+Ce projet est exclusivement frontend (En 7 jours sans serveur backend ni base de données distante), avec les fonctionnalités suivantes :
 - **Interface & Animations :** React, Tailwind CSS et GSAP.
 
 - **Stockage local :** IndexedDB (fichiers PDF/images) et LocalStorage (préférences), avec export/import de sauvegarde `.json`, alerte d'échéance (calendrier `.ics`) et protection par filigrane.
